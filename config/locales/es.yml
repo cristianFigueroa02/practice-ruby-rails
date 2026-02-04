@@ -1,0 +1,50 @@
+es:
+  # 1. Mensajes Generales (El "respaldo" si falta algo abajo)
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "no puede estar en blanco"
+      required: "es obligatorio"
+      taken: "ya ha sido tomado"
+      not_a_number: "debe ser un número"
+
+  activerecord:
+    # 2. Traducción de los nombres de los campos (Attributes)
+    attributes:
+      category:
+        name: "El nombre"
+        color: "El color"
+        budget: "El presupuesto"
+        description: "La descripción"
+      task:
+        title: "El título"
+        category: "La categoría"
+        category_id: "La categoría"
+        description: "La descripción"
+
+    # 3. Traducción específica por Modelo y Error
+    errors:
+      models:
+        category:
+          attributes:
+            name:
+              blank: "no puede estar vacío"
+              taken: "ya existe en el sistema"
+              too_short: "es muy corto (mínimo %{count} caracteres)"
+            color:
+              blank: "debe tener un color"
+              invalid: "no tiene un formato hexadecimal válido"
+            budget:
+              not_a_number: "debe ser un número"
+              greater_than_or_equal_to: "no puede ser negativo"
+        
+        task:
+          attributes:
+            title:
+              blank: "no puede estar vacío"
+              too_short: "es muy corto (mínimo %{count} caracteres)"
+              too_long: "es muy largo (máximo %{count} caracteres)"
+            category:
+              required: "es obligatoria"
+            category_id:
+              blank: "debe ser seleccionada"
